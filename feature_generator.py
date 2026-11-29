@@ -22,6 +22,10 @@ def checkOneChar(OneNGramArray):
         return True
     return False
 
+
+#Edit when finished:
+#Current features here are:
+#One char, Capitalized, Vowel_Consonant Ratio
 def processFinalDataset():
     with open('final_dataset.csv','r', encoding="utf-8", newline='') as source:
         with open('featured_dataset.csv', 'w', encoding="utf-8", newline='') as output:
