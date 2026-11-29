@@ -11,6 +11,7 @@ Model training and feature extraction should be implemented in a separate script
 import os
 import pickle
 from typing import List
+import feature_generator
 
 # Main tagging function
 def tag_language(tokens: List[str]) -> List[str]:
@@ -48,3 +49,5 @@ if __name__ == "__main__":
     example_tokens = ["Love", "kita", "."]
     print("Tokens:", example_tokens)
     tags = tag_language(example_tokens)
+
+    feature_generator.processFinalDataset()

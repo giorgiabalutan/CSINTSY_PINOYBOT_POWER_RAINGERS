@@ -1,6 +1,16 @@
 import csv
 from collections import Counter
 
+def nGramGenerator(word):
+    result = {}
+    for n in range(1, 6):
+        #pads the string for boundary n-grams
+        padded = "_" * (n - 1) + word + "_" * (n - 1)
+        #list comprehension to get n length ngrams (safe because padded, so it doesn't go over the edge of the string)
+        result[n] = [padded[i:i + n] for i in range(len(padded) - n + 1)]
+    return result
+
+
 def processFinalDataset():
     with open('final_dataset.csv','r', encoding="utf-8", newline='') as source:
         with open('featured_dataset.csv', 'w', encoding="utf-8", newline='') as output:
@@ -10,9 +20,12 @@ def processFinalDataset():
             # Skips header row
             next(reader)
 
+            #For testing, break out of reading rows after 10 words
+            count = 0
+
             for row in reader:
                 #row[0] = sentence_id, row[1] = word_id, row[2] = word, row[3-5] = group 1-3 label
-                word = row[1]
+                word = row[2]
                 labels = [row[3], row[4], row[5]]
                 labelsCount = Counter(labels)
                 finalLabel = "OTH"
@@ -22,7 +35,11 @@ def processFinalDataset():
                     finalLabel = ["ENG"]
 
                 #Process Features
+                nGramDict = nGramGenerator(word)
+                print(nGramDict)
 
 
-
+                count += 1
+                if (count >= 10):
+                    break
                 #output format: word, features..., label (FIL, ENG, OTH)
