@@ -1,6 +1,9 @@
 import csv
 from collections import Counter
 
+VOWELS = "aeiou"
+CONSONANTS = "bcdfghjklmnpqrstvwxyz"
+
 def nGramGenerator(word):
     result = {}
     for n in range(1, 6):
@@ -10,6 +13,9 @@ def nGramGenerator(word):
         result[n] = [padded[i:i + n] for i in range(len(padded) - n + 1)]
     return result
 
+def vowel_consonant_ngrams(word):
+    VCPattern = "".join("V" if char in VOWELS else "C" for char in word.lower())
+    return(nGramGenerator(VCPattern))
 
 def processFinalDataset():
     with open('final_dataset.csv','r', encoding="utf-8", newline='') as source:
@@ -36,10 +42,23 @@ def processFinalDataset():
 
                 #Process Features
                 nGramDict = nGramGenerator(word)
-                print(nGramDict)
-
+                
+                #Process vowel_consonant ratio
+                VCGramDict = vowel_consonant_ngrams(word)
+                vowel_count = 0
+                consonant_count = 0
+                for c in VCGramDict[1]:
+                    if c == "V":
+                        vowel_count += 1
+                    else:
+                        consonant_count += 1
+                vc_ratio = vowel_count / consonant_count
+                
 
                 count += 1
                 if (count >= 10):
                     break
                 #output format: word, features..., label (FIL, ENG, OTH)
+
+
+
