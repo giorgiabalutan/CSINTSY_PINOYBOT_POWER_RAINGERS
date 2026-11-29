@@ -17,6 +17,11 @@ def vowel_consonant_ngrams(word):
     VCPattern = "".join("V" if char in VOWELS else "C" for char in word.lower())
     return(nGramGenerator(VCPattern))
 
+def checkOneChar(OneNGramArray):
+    if len(OneNGramArray) == 1:
+        return True
+    return False
+
 def processFinalDataset():
     with open('final_dataset.csv','r', encoding="utf-8", newline='') as source:
         with open('featured_dataset.csv', 'w', encoding="utf-8", newline='') as output:
@@ -43,22 +48,25 @@ def processFinalDataset():
                 #Process Features
                 nGramDict = nGramGenerator(word)
                 
+                #If one character only
+                isOneChar = checkOneChar(nGramDict[1])
+                
+                #If capitalized
+                isCap = nGramDict[1][0].isupper()
+                
                 #Process vowel_consonant ratio
                 VCGramDict = vowel_consonant_ngrams(word)
-                vowel_count = 0
-                consonant_count = 0
+                vowelCount = 0
+                consonantCount = 0
                 for c in VCGramDict[1]:
                     if c == "V":
-                        vowel_count += 1
+                        vowelCount += 1
                     else:
-                        consonant_count += 1
-                vc_ratio = vowel_count / consonant_count
+                        consonantCount += 1
+                vcRatio = vowelCount / consonantCount
                 
 
                 count += 1
                 if (count >= 10):
                     break
                 #output format: word, features..., label (FIL, ENG, OTH)
-
-
-
