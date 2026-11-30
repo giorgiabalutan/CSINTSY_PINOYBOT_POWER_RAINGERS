@@ -1,10 +1,10 @@
 import csv
 from collections import Counter
 
-#Add Common Tagalog Adjacent Consonants Here
-commonTagalogBigrams = ["ts", "ng"]
-vowels = "aeiou"
-consonants = "bcdfghjklmnpqrstvwxyz"
+# Add Common Tagalog Bigrams here.
+commonTagalogBigrams = ["ng", "ts"]
+VOWELS = "aeiou"
+CONSONANTS = "bcdfghjklmnpqrstvwxyz"
 
 def nGramGenerator(word):
     result = {}
@@ -15,6 +15,19 @@ def nGramGenerator(word):
         result[n] = [padded[i:i + n] for i in range(len(padded) - n + 1)]
     return result
 
+def vowel_consonant_ngrams(word):
+    VCPattern = "".join("V" if char in VOWELS else "C" for char in word.lower())
+    return(nGramGenerator(VCPattern))
+
+def checkOneChar(OneNGramArray):
+    if len(OneNGramArray) == 1:
+        return True
+    return False
+
+
+#Edit when finished:
+#Current features here are:
+#One char, Capitalized, Vowel_Consonant Ratio
 # Counts adjacent consonants via bigrams, excludes common tagalog pairs.
 def countAdjacentConsonants(bigrams):
     count = 0
@@ -22,7 +35,7 @@ def countAdjacentConsonants(bigrams):
         if bigram in commonTagalogBigrams:
             continue
 
-        if bigram[0] in consonants and bigram[1] in consonants:
+        if bigram[0] in CONSONANTS and bigram[1] in CONSONANTS:
             count += 1
 
     return count
@@ -54,6 +67,24 @@ def processFinalDataset():
                 nGramDict = nGramGenerator(word)
                 adjacentConsonants = countAdjacentConsonants(word[2])
 
+                
+                #If one character only
+                isOneChar = checkOneChar(nGramDict[1])
+                
+                #If capitalized
+                isCap = nGramDict[1][0].isupper()
+                
+                #Process vowel_consonant ratio
+                VCGramDict = vowel_consonant_ngrams(word)
+                vowelCount = 0
+                consonantCount = 0
+                for c in VCGramDict[1]:
+                    if c == "V":
+                        vowelCount += 1
+                    else:
+                        consonantCount += 1
+                vcRatio = vowelCount / consonantCount
+                
 
                 count += 1
                 if (count >= 10):
