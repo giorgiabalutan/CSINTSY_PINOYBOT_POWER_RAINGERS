@@ -46,9 +46,10 @@ def checkOneChar(OneNGramArray):
 
 
 #Edit when finished:
-#Current features here are:
-#One char, Capitalized, Vowel_Consonant Ratio
+# Current features here are:
+# One char, Capitalized, Vowel_Consonant Ratio
 # Counts adjacent consonants via bigrams, excludes common tagalog pairs.
+# Panlapi hit count
 def countAdjacentConsonants(bigrams):
     count = 0
     for bigram in bigrams:
@@ -71,7 +72,9 @@ def processFinalDataset():
 
             #For testing, break out of reading rows after 10 words
             count = 0
-
+            
+            table = []
+            
             for row in reader:
                 #row[0] = sentence_id, row[1] = word_id, row[2] = word, row[3-5] = group 1-3 label
                 word = row[2]
@@ -85,7 +88,7 @@ def processFinalDataset():
 
                 #Process Features
                 nGramDict = nGramGenerator(word)
-                adjacentConsonants = countAdjacentConsonants(word[2])
+                adjacentConsonants = countAdjacentConsonants(nGramDict[2])
 
                 
                 #If one character only
@@ -103,12 +106,17 @@ def processFinalDataset():
                         vowelCount += 1
                     else:
                         consonantCount += 1
-                vcRatio = vowelCount / consonantCount
+                vcRatio = round(vowelCount / consonantCount, 2)
 
                 #Palapi hit count
-                panlapiCount = panlapiCount(word)
+                panlapiHitCount = panlapiCount(word)
 
                 count += 1
                 if (count >= 10):
                     break
                 #output format: word, features..., label (FIL, ENG, OTH)
+                completeRow = [word, adjacentConsonants, isOneChar, isCap, vcRatio, panlapiHitCount, finalLabel]
+                writer.writerow(completeRow)
+                
+            
+processFinalDataset()
