@@ -1,6 +1,11 @@
 import csv
 from collections import Counter
 
+#Add Common Tagalog Adjacent Consonants Here
+commonTagalogBigrams = ["ts", "ng"]
+vowels = "aeiou"
+consonants = "bcdfghjklmnpqrstvwxyz"
+
 def nGramGenerator(word):
     result = {}
     for n in range(1, 6):
@@ -10,6 +15,17 @@ def nGramGenerator(word):
         result[n] = [padded[i:i + n] for i in range(len(padded) - n + 1)]
     return result
 
+# Counts adjacent consonants via bigrams, excludes common tagalog pairs.
+def countAdjacentConsonants(bigrams):
+    count = 0
+    for bigram in bigrams:
+        if bigram in commonTagalogBigrams:
+            continue
+
+        if bigram[0] in consonants and bigram[1] in consonants:
+            count += 1
+
+    return count
 
 def processFinalDataset():
     with open('final_dataset.csv','r', encoding="utf-8", newline='') as source:
@@ -36,7 +52,7 @@ def processFinalDataset():
 
                 #Process Features
                 nGramDict = nGramGenerator(word)
-                print(nGramDict)
+                adjacentConsonants = countAdjacentConsonants(word[2])
 
 
                 count += 1
