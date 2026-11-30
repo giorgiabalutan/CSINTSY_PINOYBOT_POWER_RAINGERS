@@ -6,6 +6,26 @@ commonTagalogBigrams = ["ng", "ts"]
 VOWELS = "aeiou"
 CONSONANTS = "bcdfghjklmnpqrstvwxyz"
 
+UNLAPI = ["ika","ipag","ma","mag","maka","maki","mang","na","nag","naka","nakapag",
+          "naki","nang","pa","pag","paki","pang","pinag","taga"]
+GITLAPI = ["in","um"]
+HULAPI = ["an","han","hin","in"] 
+def panlapiCount(word):
+    trimmed = word.lower().replace("-","")
+
+    unlapi = sum(1 for prefix in UNLAPI if trimmed.startswith(prefix))
+
+    gitlapi = 0
+    for infix in GITLAPI:
+        if trimmed[1:1+len(infix)] == infix and trimmed[0] not in VOWELS:
+            gitlapi += 1
+        elif trimmed.startswith(infix) and trimmed[0] in VOWELS:
+            gitlapi += 1
+
+    hulapi = sum(1 for suffix in HULAPI if trimmed.endswith(suffix))
+
+    return [unlapi,gitlapi,hulapi]
+
 def nGramGenerator(word):
     result = {}
     for n in range(1, 6):
@@ -84,7 +104,9 @@ def processFinalDataset():
                     else:
                         consonantCount += 1
                 vcRatio = vowelCount / consonantCount
-                
+
+                #Palapi hit count
+                panlapiCount = panlapiCount(word)
 
                 count += 1
                 if (count >= 10):
