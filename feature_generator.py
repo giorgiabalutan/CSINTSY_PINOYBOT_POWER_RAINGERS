@@ -1,6 +1,8 @@
 import csv
 from collections import Counter
 
+# python3 feature_generator.py
+
 # Add Common Tagalog Bigrams here.
 commonTagalogBigrams = ["ng", "ts"]
 VOWELS = "aeiou"
@@ -43,6 +45,11 @@ def checkOneChar(OneNGramArray):
     if len(OneNGramArray) == 1:
         return True
     return False
+
+def letterFrequency(unigram):
+    counts = Counter(char.lower() for char in unigram)
+
+    return [counts[letter] for letter in "abcdefghijklmnopqrstuvwxyz"]
 
 
 #Edit when finished:
@@ -88,6 +95,7 @@ def processFinalDataset():
 
                 #Process Features
                 nGramDict = nGramGenerator(word)
+                letterCounts = letterFrequency(nGramDict[1])
                 adjacentConsonants = countAdjacentConsonants(nGramDict[2])
 
                 
@@ -115,7 +123,8 @@ def processFinalDataset():
                 if (count >= 10):
                     break
                 #output format: word, features..., label (FIL, ENG, OTH)
-                completeRow = [word, adjacentConsonants, isOneChar, isCap, vcRatio, panlapiHitCount, finalLabel]
+                # added * to separate letterCounts into indiv columns instead of having all in one cell
+                completeRow = [word, adjacentConsonants, isOneChar, isCap, vcRatio, panlapiHitCount, *letterCounts, finalLabel]
                 writer.writerow(completeRow)
                 
             
