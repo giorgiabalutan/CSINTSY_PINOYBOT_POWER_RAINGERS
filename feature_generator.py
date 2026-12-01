@@ -102,7 +102,7 @@ def processFinalDataset():
                 if (labelsCount["FIL"] >= 2):
                     finalLabel = "Fil"
                 elif (labelsCount["ENG"] >= 2):
-                    finalLabel = ["ENG"]
+                    finalLabel = "ENG"
 
                 #Process Features
                 nGramDict = nGramGenerator(word)
