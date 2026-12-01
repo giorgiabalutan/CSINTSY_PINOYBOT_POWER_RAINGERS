@@ -35,7 +35,6 @@ def nGramGenerator(word):
         padded = "_" * (n - 1) + word + "_" * (n - 1)
         #list comprehension to get n length ngrams (safe because padded, so it doesn't go over the edge of the string)
         result[n] = [padded[i:i + n] for i in range(len(padded) - n + 1)]
-        print(result)
     return result
 
 def vowel_consonant_ngrams(word):
@@ -74,7 +73,18 @@ def processFinalDataset():
         with open('featured_dataset.csv', 'w', encoding="utf-8", newline='') as output:
             reader = csv.reader(source)
             writer = csv.writer(output)
-
+            letterHeaders = [ch for ch in "abcdefghijklmnopqrstuvwxyz"]
+            header = [
+                "word",
+                "adjacent_consonants",
+                "is_one_char",
+                "is_cap",
+                "vc_ratio",
+                "panlapi_hit_count",
+                *letterHeaders,
+                "label",
+            ]
+            writer.writerow(header)
             # Skips header row
             next(reader)
 
