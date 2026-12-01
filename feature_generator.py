@@ -35,6 +35,7 @@ def nGramGenerator(word):
         padded = "_" * (n - 1) + word + "_" * (n - 1)
         #list comprehension to get n length ngrams (safe because padded, so it doesn't go over the edge of the string)
         result[n] = [padded[i:i + n] for i in range(len(padded) - n + 1)]
+        print(result)
     return result
 
 def vowel_consonant_ngrams(word):
@@ -114,13 +115,16 @@ def processFinalDataset():
                         vowelCount += 1
                     else:
                         consonantCount += 1
-                vcRatio = round(vowelCount / consonantCount, 2)
+
+                if consonantCount > 0:
+                    vcRatio = round(vowelCount / consonantCount, 2)
+                else: vcRatio = 1
 
                 #Palapi hit count
                 panlapiHitCount = panlapiCount(word)
 
                 count += 1
-                if (count >= 10):
+                if (count >= 50):
                     break
                 #output format: word, features..., label (FIL, ENG, OTH)
                 # added * to separate letterCounts into indiv columns instead of having all in one cell
