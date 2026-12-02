@@ -180,7 +180,7 @@ def processWordList(tokens):
         isCap = nGramDict[1][0].isupper()
                 
         #Process vowel_consonant ratio
-        VCGramDict = vowel_consonant_ngrams(1)
+        VCGramDict = vowel_consonant_ngrams(t)
         vowelCount = 0
         consonantCount = 0
         for c in VCGramDict[1]:

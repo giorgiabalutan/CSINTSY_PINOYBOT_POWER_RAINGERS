@@ -9,7 +9,7 @@ Model training and feature extraction should be implemented in a separate script
 """
 
 import os
-import pickle
+import joblib
 from typing import List
 import feature_generator
 
@@ -26,28 +26,36 @@ def tag_language(tokens: List[str]) -> List[str]:
     #    Example: with open('trained_model.pkl', 'rb') as f: model = pickle.load(f)
     #    (Replace with your actual model loading code)
 
+    model = joblib.load("decision_tree.joblib")
+
     # 2. Extract features from the input tokens to create the feature matrix
     #    Example: features = ... (your feature extraction logic here)
+
+    features = feature_generator.processWordList(tokens)
 
     # 3. Use the model to predict the tags for each token
     #    Example: predicted = model.predict(features)
 
+    predicted = model.predict(features)
+
     # 4. Convert the predictions to a list of strings ("ENG", "FIL", or "OTH")
     #    Example: tags = [str(tag) for tag in predicted]
+
+    tags = [str(tag) for tag in predicted]
 
     # 5. Return the list of tags
     #    return tags
 
+    return tags
+
     # You can define other functions, import new libraries, or add other Python files as needed, as long as
     # the tag_language function is retained and correctly accomplishes the expected task.
-
-    # Currently, the bot just tags every token as FIL. Replace this with your more intelligent predictions.
-    return ['FIL' for i in tokens]
 
 if __name__ == "__main__":
     # Example usage
     example_tokens = ["Love", "kita", "."]
     print("Tokens:", example_tokens)
     tags = tag_language(example_tokens)
+    print("Tags:", tags)
 
     feature_generator.processFinalDataset()
