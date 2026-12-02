@@ -4,7 +4,7 @@ from collections import Counter
 # python3 feature_generator.py
 
 # Add Common Tagalog Bigrams here.
-commonTagalogBigrams = ["ng", "ts"]
+commonTagalogBigrams = ["ng", "ts", "ks"]
 VOWELS = "aeiou"
 CONSONANTS = "bcdfghjklmnpqrstvwxyz"
 
