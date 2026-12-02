@@ -108,7 +108,7 @@ def processFinalDataset():
                 labelsCount = Counter(labels)
                 finalLabel = "OTH"
                 if (labelsCount["FIL"] >= 2):
-                    finalLabel = "Fil"
+                    finalLabel = "FIL"
                 elif (labelsCount["ENG"] >= 2):
                     finalLabel = "ENG"
 
