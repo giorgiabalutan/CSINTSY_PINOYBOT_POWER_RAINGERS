@@ -71,7 +71,7 @@ upperBound = max(upperBounds)
 
 param_dist = {
     "criterion": ["gini", "entropy"],
-    "min_samples_leaf": randint(1, 50),
+    "min_samples_leaf": randint(1, 20),
     "ccp_alpha": loguniform(lowerBound, upperBound),
     "class_weight": [None, "balanced"]
 }
