@@ -74,14 +74,18 @@ def processFinalDataset():
             reader = csv.reader(source)
             writer = csv.writer(output)
             letterHeaders = [ch for ch in "abcdefghijklmnopqrstuvwxyz"]
+            panlapi_hit_countHeaders = ["unlapi_cnt","gitlapi_cnt","hulapi_cnt"]
             header = [
                 "word",
                 "adjacent_consonants",
                 "is_one_char",
                 "is_cap",
                 "vc_ratio",
-                "panlapi_hit_count",
+                *panlapi_hit_countHeaders,
                 *letterHeaders,
+                "prev_eng",
+                "prev_fil",
+                "prev_oth",
                 "label",
             ]
             writer.writerow(header)
@@ -89,10 +93,14 @@ def processFinalDataset():
             next(reader)
 
             #For testing, break out of reading rows after 10 words
-            count = 0
+            # count = 0
             
             table = []
-            
+
+            PrevSentenceID = -1
+            PrevEng = 0
+            PrevFil = 0
+            PrevOth = 0
             for row in reader:
                 #row[0] = sentence_id, row[1] = word_id, row[2] = word, row[3-5] = group 1-3 label
                 word = row[2]
@@ -133,13 +141,29 @@ def processFinalDataset():
                 #Palapi hit count
                 panlapiHitCount = panlapiCount(word)
 
-                count += 1
-                if (count >= 50):
-                    break
+                # count += 1
+                # if (count >= 50):
+                #     break
+                
+                if PrevSentenceID != row[0]:
+                    PrevEng = 0
+                    PrevFil = 0
+                    PrevOth = 0
+                
                 #output format: word, features..., label (FIL, ENG, OTH)
                 # added * to separate letterCounts into indiv columns instead of having all in one cell
-                completeRow = [word, adjacentConsonants, isOneChar, isCap, vcRatio, panlapiHitCount, *letterCounts, finalLabel]
+                completeRow = [word, adjacentConsonants, isOneChar, isCap, vcRatio, *panlapiHitCount, *letterCounts, PrevEng, PrevFil, PrevOth, finalLabel]
                 writer.writerow(completeRow)
+
+                #Previous Context Tracker:
+                if finalLabel == "ENG":
+                    PrevEng += 1
+                elif finalLabel == "Fil":
+                    PrevFil += 1
+                else:
+                    PrevOth += 1
+                
+                PrevSentenceID = row[0]
                 
             
 processFinalDataset()
