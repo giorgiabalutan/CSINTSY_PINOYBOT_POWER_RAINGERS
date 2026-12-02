@@ -165,5 +165,37 @@ def processFinalDataset():
                 
                 PrevSentenceID = row[0]
                 
-            
+def processWordList(tokens):
+    rows = []
+    for t in tokens:
+        #Process Features
+        nGramDict = nGramGenerator(t)
+        letterCounts = letterFrequency(nGramDict[1])
+        adjacentConsonants = countAdjacentConsonants(nGramDict[2])
+        
+        #If one character only
+        isOneChar = checkOneChar(nGramDict[1])
+        
+        #If capitalized
+        isCap = nGramDict[1][0].isupper()
+                
+        #Process vowel_consonant ratio
+        VCGramDict = vowel_consonant_ngrams(1)
+        vowelCount = 0
+        consonantCount = 0
+        for c in VCGramDict[1]:
+            if c == "V":
+                vowelCount += 1
+            else:
+                consonantCount += 1
+
+        if consonantCount > 0:
+            vcRatio = round(vowelCount / consonantCount, 2)
+        else: vcRatio = 1
+
+        #Palapi hit count
+        panlapiHitCount = panlapiCount(t)
+        rows.append([adjacentConsonants,isOneChar,isCap,vcRatio,*panlapiHitCount,*letterCounts])
+    return rows
+
 processFinalDataset()
