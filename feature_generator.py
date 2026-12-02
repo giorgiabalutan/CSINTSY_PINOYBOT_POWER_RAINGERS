@@ -158,7 +158,7 @@ def processFinalDataset():
                 #Previous Context Tracker:
                 if finalLabel == "ENG":
                     PrevEng += 1
-                elif finalLabel == "Fil":
+                elif finalLabel == "FIL":
                     PrevFil += 1
                 else:
                     PrevOth += 1
